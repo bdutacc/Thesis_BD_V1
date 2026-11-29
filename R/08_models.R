@@ -130,15 +130,24 @@ tmb_models <- list(
       medium_vr,
     data = participant_data, family = betabinomial()
   ),
-  h6_deer = glmmTMB(
+  h5_attitudes = glmmTMB(
+    cbind(donated_coins, kept_coins) ~ attitude_animals_z +
+      ecological_behaviour_z + medium_vr,
+    data = participant_data, family = betabinomial()
+  ),
+  h5_empathy = glmmTMB(
+    cbind(donated_coins, kept_coins) ~ affective_empathy_z + medium_vr,
+    data = participant_data, family = betabinomial()
+  ),
+  condition_deer = glmmTMB(
     share_otherdeer_unit ~ medium_vr * scene_rescue + (1 | Part),
     data = scene_data, family = beta_family()
   ),
-  h6_human = glmmTMB(
+  condition_human = glmmTMB(
     share_human_unit ~ medium_vr * scene_rescue + (1 | Part),
     data = scene_data, family = beta_family()
   ),
-  h6_bird_s1 = glmmTMB(share_bird_unit ~ medium_vr, data = bird_data,
+  condition_bird_s1 = glmmTMB(share_bird_unit ~ medium_vr, data = bird_data,
                        family = beta_family()),
   secondary_visits = glmmTMB(
     n_visits ~ medium_vr * scene_rescue + offset(log(usable_min)) +
@@ -342,12 +351,16 @@ hypothesis_map <- tribble(
   "secondary hypothesis",
   "h5_donation_weighted",  "share_otherdeer_weighted_z",     "H5",
   "sensitivity",
-  "h6_deer",               "medium_vr",                      "H6",
-  "secondary hypothesis",
-  "h6_human",              "medium_vr",                      "H6",
-  "secondary hypothesis",
-  "h6_bird_s1",            "medium_vr",                      "H6",
-  "secondary hypothesis",
+  "h5_attitudes",          "_z$",                            "H5",
+  "supplementary",
+  "h5_empathy",            "affective_empathy_z",            "H5",
+  "supplementary",
+  "condition_deer",        "medium_vr",                      "Condition",
+  "exploratory",
+  "condition_human",       "medium_vr",                      "Condition",
+  "exploratory",
+  "condition_bird_s1",     "medium_vr",                      "Condition",
+  "exploratory",
   "secondary_visits",      "medium_vr|scene_rescue",          "secondary",
   "secondary measure",
   "secondary_transitions", "medium_vr|scene_rescue",          "secondary",
@@ -503,14 +516,14 @@ h5_predictions <-
   predict_tmb(tmb_models$h5_donation, ., scale = donation_endowment_coins) %>%
   mutate(model = "h5_donation", predictor = "share_otherdeer")
 
-h6_predictions <- bind_rows(
-  predict_tmb(tmb_models$h6_deer, medium_scene_cells) %>%
-    mutate(model = "h6_deer", Category = "otherdeer"),
-  predict_tmb(tmb_models$h6_human, medium_scene_cells) %>%
-    mutate(model = "h6_human", Category = "human"),
-  predict_tmb(tmb_models$h6_bird_s1,
+condition_predictions <- bind_rows(
+  predict_tmb(tmb_models$condition_deer, medium_scene_cells) %>%
+    mutate(model = "condition_deer", Category = "otherdeer"),
+  predict_tmb(tmb_models$condition_human, medium_scene_cells) %>%
+    mutate(model = "condition_human", Category = "human"),
+  predict_tmb(tmb_models$condition_bird_s1,
               filter(medium_scene_cells, Scene == "S1")) %>%
-    mutate(model = "h6_bird_s1", Category = "bird")
+    mutate(model = "condition_bird_s1", Category = "bird")
 )
 
 predict_lmer <- function(model, newdata) {
@@ -538,7 +551,8 @@ secondary_predictions <- bind_rows(
 
 model_predictions <-
   bind_rows(h1_predictions, h1_animate_predictions, h2_predictions,
-            h3_predictions, h4_predictions, h5_predictions, h6_predictions,
+            h3_predictions, h4_predictions, h5_predictions,
+            condition_predictions,
             secondary_predictions) %>%
   select(model, Condition, Scene, Category, predictor, x, estimate, lower,
          upper)

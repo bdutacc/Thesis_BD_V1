@@ -41,8 +41,8 @@ which hypothesis.
 | H2 deer and humans, Scene 1 vs 3 | `h2_onscreen` (video, beta); secondary `h2_logratio` (both media) | `figure_3` (5), `figure_4` (6) |
 | H3 affective empathy | `h3_empathy_deer` | `figure_5` (7A) |
 | H4 AAS-5 and GEB | `h4_aas_geb_animal`; sensitivity `h4_aas_only`, `h4_geb_only` | `figure_5` (7B, 7C) |
-| H5 donation | `h5_donation` (beta-binomial); sensitivity `h5_donation_weighted` | `figure_5` (7D) |
-| H6 viewing condition | `h6_deer`, `h6_human`, `h6_bird_s1` | `figure_6` (A2) |
+| H5 donation | `h5_donation` (beta-binomial); sensitivity `h5_donation_weighted`; supplementary `h5_attitudes`, `h5_empathy` | `figure_5` (7D) |
+| Exploratory: viewing condition | `condition_deer`, `condition_human`, `condition_bird_s1` | `figure_6` (A2) |
 | Secondary gaze measures | `secondary_visits`, `secondary_transitions`, `secondary_entropy` | `figure_7` (A1) |
 | Latent profiles | `08b_profiles.R` (mclust) | `figure_8` (8) |
 | Sensitivity analyses | `12_sensitivity.R`: 90% valid gaze, video accuracy ≤ 0.5°, no motion sickness or speed exclusions, boundary offset 0.01 | Table A1 |

@@ -94,12 +94,7 @@ key_effects <- tribble(
   "H3",        "h3_empathy_deer",    "affective_empathy_z",
   "H4",        "h4_aas_geb_animal",  "attitude_animals_z",
   "H4",        "h4_aas_geb_animal",  "ecological_behaviour_z",
-  "H5",        "h5_donation",        "share_otherdeer_z",
-  "H6",        "h6_deer",            "medium_vr",
-  "H6",        "h6_deer",            "medium_vr:scene_rescue",
-  "H6",        "h6_human",           "medium_vr",
-  "H6",        "h6_human",           "medium_vr:scene_rescue",
-  "H6",        "h6_bird_s1",         "medium_vr"
+  "H5",        "h5_donation",        "share_otherdeer_z"
 )
 
 sensitivity <- pmap_dfr(variants, function(variant, label, override) {

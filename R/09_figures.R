@@ -387,11 +387,11 @@ figure_5 <-
 
 save_figure(figure_5, "figure_5", 14)
 
-# Figure 6: H6, viewing condition per category ---------------------------------
+# Figure 6: exploratory viewing-condition comparison per category ------------
 
-h6_order <- category_labels[c("otherdeer", "human", "bird")]
+condition_order <- category_labels[c("otherdeer", "human", "bird")]
 
-h6_points <-
+condition_points <-
   confirmatory_data %>%
   left_join(
     dwell_by_category %>%
@@ -404,29 +404,30 @@ h6_points <-
   pivot_longer(c(otherdeer, human, bird), names_to = "Category",
                values_to = "share") %>%
   filter(!(Category == "bird" & Scene != "S1")) %>%
-  mutate(Category = factor(category_labels[Category], levels = h6_order),
+  mutate(Category = factor(category_labels[Category], levels = condition_order),
          Scene = factor(Scene, levels = confirmatory_scenes))
 
-h6_estimates <-
+condition_estimates <-
   predictions %>%
-  filter(model %in% c("h6_deer", "h6_human", "h6_bird_s1")) %>%
-  mutate(Category = factor(category_labels[Category], levels = h6_order),
+  filter(model %in% c("condition_deer", "condition_human",
+                      "condition_bird_s1")) %>%
+  mutate(Category = factor(category_labels[Category], levels = condition_order),
          Scene = factor(Scene, levels = confirmatory_scenes))
 
-h6_absent <- tibble(
-  Category = factor(category_labels[["bird"]], levels = h6_order),
+condition_absent <- tibble(
+  Category = factor(category_labels[["bird"]], levels = condition_order),
   Scene = factor("S3", levels = confirmatory_scenes),
   label = "Not present\nin Scene 3"
 )
 
-h6_points <- place(h6_points, Scene, confirmatory_scenes)
-h6_estimates <- place(h6_estimates, Scene, confirmatory_scenes)
+condition_points <- place(condition_points, Scene, confirmatory_scenes)
+condition_estimates <- place(condition_estimates, Scene, confirmatory_scenes)
 
 figure_6 <-
-  ggplot(h6_points, aes(x = x_pos, y = share, colour = Condition)) +
+  ggplot(condition_points, aes(x = x_pos, y = share, colour = Condition)) +
   participant_strip() +
-  estimate_layers(h6_estimates) +
-  geom_text(data = h6_absent, aes(x = 2, y = 0.07, label = label),
+  estimate_layers(condition_estimates) +
+  geom_text(data = condition_absent, aes(x = 2, y = 0.07, label = label),
             inherit.aes = FALSE, colour = ink_secondary, size = 3.3,
             fontface = "italic", lineheight = 1) +
   scale_colour_manual(values = medium_colours, breaks = medium_levels,
